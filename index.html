@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>Duality</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a0f7a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikona-180.png">
 <link rel="icon" href="ikona-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Duality">
-<meta name="theme-color" content="#1a0f7a">
 <meta name="description" content="Hra pre pár alebo skupinu ľudí na jeden mobil.">
 <style>
 @font-face{font-family:Gloock;font-weight:400;font-display:swap;src:url(fonts/gloock.woff2) format('woff2')}
@@ -20,8 +20,10 @@
 @font-face{font-family:Figtree;font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC;src:url(fonts/figtree-latin-700.woff2) format('woff2')}
 
 :root{--serif:Gloock,"Playfair Display",Georgia,serif;--sans:Figtree,-apple-system,system-ui,sans-serif;--cb:#1f3fd6;--tm:#f2452e;--pk:#ffb3cf;--yl:#ffc928;--lf:#0b7d56;--nv:#1a0f7a;--wh:#fffaf2;--bg:#1a0f7a;--fg:#fffaf2;--acc:var(--b-yl);--acct:#1a0f7a;--sec:var(--b-wh);--deco:#1f3fd6}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#1a0f7a}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;color-scheme:light;background:var(--bg);color:var(--fg);font:500 17px/1.45 var(--sans);overflow-x:clip;transition:background-color .35s;-webkit-font-smoothing:antialiased}
+body{margin:0;color-scheme:light;background:var(--top,#1a0f7a) linear-gradient(var(--bg),var(--bg));color:var(--fg);font:500 17px/1.45 var(--sans);overflow-x:clip;transition:--bg .35s;-webkit-font-smoothing:antialiased}
+#dno{position:fixed;left:0;right:0;bottom:0;height:12px;background:var(--bg);pointer-events:none;z-index:0}
 #sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}#sky svg{position:absolute}#sky .o{width:min(78vw,380px);right:-110px;top:74px}#sky .l{width:120px;left:max(-26px,calc(50vw - 330px));bottom:15vh}
 #grain{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.5}
 #app{position:relative;z-index:1;max-width:500px;min-height:100%;margin:auto;padding:14px 18px 22px;display:flex;flex-direction:column;gap:15px}
@@ -94,7 +96,7 @@ textarea{display:block;width:100%;height:150px;border:0;resize:none;background:n
 .pimg{width:min(100%,calc((100vh - 250px)*.75));aspect-ratio:3/4;margin:auto;display:block;background:var(--wh);transform:rotate(-1.4deg);box-shadow:4px 9px 0 #0a0a3066;-webkit-touch-callout:default}
 #fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}#fx i{position:absolute;top:-30px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(112vh) rotate(700deg)}}
 </style>
-<div id="sky" aria-hidden="true"></div><main id="app"></main><div id="grain" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div><dialog id="dlg"></dialog>
+<div id="dno" aria-hidden="true"></div><div id="sky" aria-hidden="true"></div><main id="app"></main><div id="grain" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div><dialog id="dlg"></dialog>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -126,10 +128,10 @@ L('p','duel',1,'Pery centimeter od seba. Kto prvý pobozká, prehral.|Šepkajte 
 L('p','duel',2,'Robte grimasy. Kto sa prvý zasmeje, vyzlečie si jeden kus oblečenia.#nahota|Kto dlhšie udrží vážnu tvár, kým druhý predstiera vzdychanie?|Kameň, papier, nožnice. Každé prehrané kolo stojí jeden kus oblečenia. Hrajte na tri kolá.#nahota|Striedavo si bozkávajte krk, vždy desať sekúnd. Kto prvý vydá zvuk, prehral.|Striedavo hovorte sexuálne polohy. Kto sa zasekne, prehral.|Kto druhému rýchlejšie rozopne gombík alebo zips jednou rukou?#nahota');
 L('p','duel',3,'Striedavo sa minútu dotýkajte všade okrem intímnych miest. Kto prvý poprosí o viac, prehral.|Kto dlhšie vydrží bez pohybu, kým ho druhý dráždi perami?|Striedavo si prechádzajte po tele kockou ľadu. Kto prvý uhne, prehral.#chlad|Striedavo hovorte, čo dnes jeden druhému urobíte. Každá veta musí byť odvážnejšia. Kto nevie ďalej, prehral.|Striedavo si rozkazujte. Kto sa zasmeje, prehral.#rozkazy');
 /* ---- pravda a odvaha: kartu číta druhý ---- */
-L('p','T',1,'Ktorý náš bozk si pamätáš najviac?|Čo na mne ťa dokáže rozptýliť aj v práci?|Pri akej mojej činnosti ma v duchu vyzliekaš?|Kde na verejnosti máš chuť vtiahnuť ma za roh?|Ktorý môj pohľad znamená, že dnes nebudeme spať?|Ktorá moja správa ťa vzrušila najviac?|Ktorý kus oblečenia mi najradšej vyzliekaš?');
+L('p','T',1,'Ktorý náš bozk si pamätáš najviac?|Čo na mne ťa dokáže rozptýliť aj v práci?|Pri akej mojej činnosti ma v duchu vyzliekaš?#nahota|Kde na verejnosti máš chuť vtiahnuť ma za roh?|Ktorý môj pohľad znamená, že dnes nebudeme spať?|Ktorá moja správa ťa vzrušila najviac?|Ktorý kus oblečenia mi najradšej vyzliekaš?#nahota');
 L('p','T',2,'Aká bola tvoja najšpinavšia myšlienka za posledný týždeň?|Ktorý môj zvuk chceš počuť častejšie?|Čo ťa dostane najrýchlejšie? Opíš to presne.|Ktorej našej noci niečo chýbalo a čo to bolo?|Kde na tele ťa mám bozkávať dlhšie?|Rýchlo a hneď, alebo pomaly celý večer? Obháj to.|Ktorú časť môjho tela si vyberieš na celú hodinu?|Čo robím a ani netuším, ako veľmi ťa to vzrušuje?|Čo v posteli občas predstieraš?|Čo sa ti v posteli páči, ale málokedy to povieš?');
 L('p','T',3,'Na čo myslíš, keď si to robíš bez mňa?#samo|Aký príkaz odo mňa chceš počuť v posteli?#rozkazy|Čo chceš skúsiť, ale hanbíš sa to navrhnúť?|Aká fantázia čaká na to, že mi ju povieš?|Ktorá scéna z erotického filmu ti ostala v hlave?#film|Ktorú hračku mi dáš do ruky ako prvú?#hracky|Putá: na mojich rukách, alebo na tvojich?#puta|Aké je najodvážnejšie miesto, kde to so mnou chceš?|Kto sa má pozerať: nikto, zrkadlo alebo kamera?#film|Čo ti mám šepkať tesne pred vyvrcholením?|O čom bol tvoj posledný erotický sen?#samo');
-L('p','D',1,'Pošepkaj mi vetu, ktorú nesmie počuť nik iný.|Pobozkaj ma tam, kam ukážem.|Celú minútu mi pomaly tancuj.|Minútu ma vyzliekaj pohľadom a nahlas to komentuj.|Pobozkaj ma, akoby sme sa mali rok nevidieť.|Prečítaj našu poslednú správu hlasom erotickej linky.|Zveď ma ako neznámeho človeka v bare. Máš minútu.#roly|Nájdi perami na mojom krku miesto, pri ktorom stíchnem.');
+L('p','D',1,'Pošepkaj mi vetu, ktorú nesmie počuť nik iný.|Pobozkaj ma tam, kam ukážem.|Celú minútu mi pomaly tancuj.|Minútu ma vyzliekaj pohľadom a nahlas to komentuj.#nahota|Pobozkaj ma, akoby sme sa mali rok nevidieť.|Prečítaj našu poslednú správu hlasom erotickej linky.|Zveď ma ako neznámeho človeka v bare. Máš minútu.#roly|Nájdi perami na mojom krku miesto, pri ktorom stíchnem.');
 L('p','D',2,'Dve minúty sa ma dotýkaj všade okrem miest, kde to chcem najviac.|Ruky za chrbát. Rozopni mi niečo zubami.#nahota|Vyzleč si jeden kus oblečenia. Musí to trvať celú minútu.#nahota|Vyzleč mi jeden kus oblečenia bez pomoci rúk.#nahota|Ukáž na sebe, ako sa ťa mám dotýkať. Potom to zopakujem.|Šeptom mi povedz, čo so mnou urobíš neskôr. Nevynechaj detaily.|Sadni si mi na kolená a minútu ma bozkávaj. Moje ruky ostanú dole.|Nechaj mi na tele stopu tam, kde ju nik neuvidí.|Minútu ma bozkávaj stále nižšie. Zastavíš, keď poviem.');
 L('p','D',3,'Zaviaž mi oči a dotkni sa ma tromi vecami z bytu. Hádam, čo to je.#oci|Prechádzaj mi po tele kockou ľadu, kým sa neroztopí.#chlad|Minútu rozkazuješ ty, potom ja.#rozkazy|Drž mi ruky nad hlavou a minútu ma dráždi perami.#puta|Tvoja ruka smie byť dve minúty pod mojím oblečením.|Vymysli, kto som ja a kto si ty. Začni hrať.#roly|Vyber hračku a ukáž mi, čo s ňou plánuješ.#hracky|Napíš mi jazykom na brucho slovo. Hádam ho.|Dráždi ma perami cez bielizeň, kým nepoviem dosť.');
 L('s','T',1,'Aká bola najhoršia veta, ktorou ťa niekto skúšal zviesť?#rande|Aké bolo tvoje najtrápnejšie rande?#rande|Ktorá celebrita má u teba vždy otvorené dvere?|Čo ťa na človeku okamžite odradí?#rande');
@@ -152,6 +154,22 @@ kn(1,'Kedy máš najväčšiu chuť na milovanie?#Ráno/Cez deň/Večer/Keď to 
 kn(2,'Čomu dávaš v posteli prednosť?#Nežnosti/Hravosti/Vášni/Prekvapeniu|Kde to chceš najbližšie?#V sprche/V kuchyni/V aute/V hoteli|Koľkokrát do týždňa je ideálne?#Raz/Dva- až trikrát/Skoro denne/Podľa nálady|Čo ťa v posteli najrýchlejšie vyruší?#Mobil/Studené nohy/Smiech/Myšlienky na prácu');
 kn(3,'Čo chceš počuť najradšej?#Nežnosti/Príkazy/Špinavé reči/Iba dych|Čo ťa láka najviac?#Viesť/Nechať sa viesť/Striedať sa/Niečo celkom nové|Čo chceš skúsiť ako prvé?#Putá/Hračku/Zaviazané oči/Hru na roly');
 
+/* ================= TÉMY SLOV A OTÁZOK =================
+ Ktoré slová a otázky patria k témam z obrazovky „Čo dnes nie?“ (TOP). Pravdy, odvahy, duely a želania majú tému za # pri texte.
+ Text musí byť presne ako na karte, stráži to build.py. Slovo môže byť vo viacerých témach. */
+const Z={
+nahota:'Striptíz|Nudapláž|Zadok|Bradavka|Dvaja v sprche|Rozopínanie podprsenky|Zips na šatách|Tanečnica pri tyči|Akt pre maliara|Hasič z kalendára|Nahá žena|Nahý muž',
+oci:'Čo chceš skúsiť ako prvé?',
+puta:'Putá|Bičík|Domina|Putá na posteli|Stratený kľúč od pút|Zlodej v putách|Prísna domina|Čo chceš skúsiť ako prvé?',
+rozkazy:'Domina|Prísna domina|Poslušný sluha|Čo chceš počuť najradšej?',
+roly:'Hra na roly|Domina|Prísna domina|Poslušný sluha|Čo chceš skúsiť ako prvé?',
+hracky:'Vibrátor|Bičík|Erotická hračka|Análny kolík|Nákup v erotickom obchode|Pokazený vibrátor|Čo chceš skúsiť ako prvé?',
+film:'Porno|Voyeur',
+sex:'Afrodiziakum|Orgazmus|Predohra|Rýchlovka|Kondóm|Vzdychanie|Kámasútra|Lubrikant|Porno|Erekcia|Bradavka|Sexting|Misionár|Vibrátor|Putá|Bičík|Trojka|Latex|Hra na roly|Domina|Šesťdesiatdeväť|Výmena partnerov|Erotická hračka|Fetiš|Voyeur|Análny kolík|Zlomená posteľ|Milovanie v stane|Mačka sa pozerá|Putá na posteli|Sex vo výťahu|Zrkadlo nad posteľou|Kŕč v najlepšom|Kondóm, ktorý sa nedá otvoriť|Mama volá v najhoršej chvíli|Rýchlovka na návšteve|Nákup v erotickom obchode|Sex na zadnom sedadle|Stratený kľúč od pút|Pokazený vibrátor|Vŕzgajúca posteľ|Susedia búchajú na stenu|Tenké steny v hoteli|Predstieraný orgazmus|Potichu, deti spia|Plesknutie po zadku|Erotická linka',
+rande:'Rande naslepo',
+fantazie:'Hra na roly|Trojka|Výmena partnerov|Fetiš|Voyeur'};
+C.forEach(c=>{c.z=Object.keys(Z).filter(k=>Z[k].split('|').includes(c.q))});
+const stopped=c=>S.stop.includes(c.t)||(c.z||[]).some(k=>S.stop.includes(k));
 const TOP={p:[['nahota','Vyzliekanie'],['oci','Zaviazané oči'],['puta','Putá a zväzovanie'],['rozkazy','Rozkazy'],['roly','Hra na roly'],['hracky','Erotické hračky'],['chlad','Ľad'],['film','Erotické filmy a kamera'],['samo','Otázky o sebauspokojovaní']],s:[['sex','Otázky o sexe'],['nahota','Nahota'],['rande','Trapasy z randenia'],['fantazie','Fantázie']]};
 /* ================= DISCIPLÍNY: názov, farby, pravidlo, ikona ================= */
 const K={
@@ -187,7 +205,7 @@ const ph=()=>{const n=Math.max(S.turn/total(),pair()?S.r/goal()*.9:0);return S.t
 let cap=9;
 /* vlastná pravda či odvaha nepríde autorovi, vlastné želanie dostane len autor */
 const mine=c=>c.k==='wish'?c.by===S.winner:c.k==='kto'||c.by!==S.me;
-const pool=(k,all)=>[...C.filter(c=>c.k===k&&(c.g==='o'||c.g===S.cfg.mode)&&c.l<=Math.min(cap,now())&&!S.stop.includes(c.t)&&(!c.e||c.e===S.cfg.stage)&&(all||!S.used.includes(c.id))),...S.own.filter(c=>c.k===k&&!S.used.includes(c.id)&&mine(c))];
+const pool=(k,all)=>[...C.filter(c=>c.k===k&&(c.g==='o'||c.g===S.cfg.mode)&&c.l<=Math.min(cap,now())&&!stopped(c)&&(!c.e||c.e===S.cfg.stage)&&(all||!S.used.includes(c.id))),...S.own.filter(c=>c.k===k&&!S.used.includes(c.id)&&mine(c))];
 const has=k=>k==='know'&&S.knows>1?0:k==='td'?pool('T',1).length||pool('D',1).length||echoes().length:pool(k,1).length;
 function deal(k,keepLast){let p=pool(k);if(!p.length){S.used=S.used.filter(i=>i>=1000||C[i].k!==k||i===S.card);p=pool(k);if(!p.length)p=pool(k,1)}if(!p.length)return false;const ow=p.filter(c=>c.own);if(ow.length&&Math.random()<.9){const c=pick(ow);S.card=c.id;S.used.push(c.id);return true}
  const hot=p.filter(c=>c.l),cool=p.filter(c=>!c.l);if(hot.length&&cool.length)p=Math.random()<(pair()?.7:.5)?hot:cool;
@@ -276,7 +294,7 @@ const INSP={T:['Čo ťa na mne tento rok prekvapilo?','Ktorú moju historku už 
 const EC={'Čo ti najrýchlejšie zlepší':'Vymysli plán na najbližší zlý deň. Máš minútu.','Zrazu máš voľný':'Naplánuj taký deň pre vás dvoch. Kedy to bude?','Kam na dovolenku':'Predaj túto dovolenku ako cestovná agentúra. Máš minútu.','Ktorú superschopnosť':'Predveď, ako ju tvoja polovička použije v pondelok ráno.','Čo ťa na ľuďoch':'Zahraj to tak, aby sa tvoja polovička zasmiala. Máš minútu.','Nájdeš 1 000':'Vyjednaj si z toho stovku. Máš minútu.','Čím najčastejšie':'Ukáž lásku presne týmto spôsobom. Máš minútu.','Čo potrebuješ hneď po':'Udobrite sa presne takto, aj keď sa nehádate.','Povieš „nič':'Zahraj svoju polovičku v tejto chvíli. Máš minútu.','Za čo chceš počuť':'Pochváľ svoju polovičku práve za to. Celú minútu bez prestávky.','Čo si na prvom rande':'Zahrajte si prvé rande a upozorni práve na to. Máš minútu.','Čo nám dvom':'Dokážte to hneď teraz. Máte minútu.','Čo máme robiť':'Dohodnite sa na termíne skôr, než hra pokračuje.',
 'Kedy máš najväčšiu':'Vymysli správu, ktorá príde presne vtedy. Povedz ju nahlas.','Čo ťa naladí':'Máš minútu dokázať, že to platí.','Kam chceš bozk':'Presne tam. Aspoň desať sekúnd.','Čomu dávaš v posteli':'Ukáž, ako si to predstavuješ. Máš minútu.','Kde to chceš':'Opíš do detailu, ako to tam bude prebiehať. Máš minútu.','Čo ťa v posteli':'Vyrušuj presne tým, kým sa bozkávate. Máš minútu.','Čo chceš počuť':'Šepkaj presne to do ucha. Celú minútu.','Čo ťa láka':'Minútu to robte presne takto.','Čo chceš skúsiť':'Dohodnite sa, kedy a ako. Nahlas a bez okolkov.'};
 const echoOf=q=>{const k=Object.keys(EC).find(k=>q.startsWith(k));return k&&EC[k]};
-const echoes=()=>pair()&&S.echoed<2?S.ech.filter(e=>!e.u&&e.w!==S.me&&S.turn-e.t>=2):[];
+const echoes=()=>pair()&&S.echoed<2?S.ech.filter(e=>!e.u&&!(C[e.c]&&stopped(C[e.c]))&&e.w!==S.me&&S.turn-e.t>=2):[];
 const round=()=>Math.floor(S.turn/2)+1;
 /* ================= BOZK A PLAGÁT ================= */
 function vizK(f,t){const e=(1-Math.min(1,Math.max(0,f)))*170,b=Math.sin(t/900)*2,h=f>.97;
@@ -378,12 +396,15 @@ function fit(){const H=()=>document.documentElement.scrollHeight>innerHeight+1,h
  document.querySelectorAll('.gl h2,.gl h3,.kup h3,.opt,.pads button').forEach(e=>{e.style.fontSize='';e.style.overflowWrap='normal';const gl=e.closest('.gl'),big=e.tagName==='H2'&&gl,min=big?25:15;let f=parseFloat(getComputedStyle(e).fontSize);const over=()=>e.scrollWidth>e.clientWidth+1||big&&(gl.scrollHeight>gl.clientHeight+44&&hold||H());while(f>min&&over()){f-=1;e.style.fontSize=f+'px'}while(f>14&&e.scrollWidth>e.clientWidth+1){f-=1;e.style.fontSize=f+'px'}if(e.scrollWidth>e.clientWidth+1)e.style.overflowWrap='anywhere'});
  const t=$('#mtx');if(t){let f=30;t.style.fontSize='';while(f>19&&t.scrollHeight>t.clientHeight+1){f--;t.style.fontSize=f+'px'}}if(hold&&!was)hold.classList.remove('on')}
 addEventListener('resize',()=>fit());document.fonts?.ready.then(()=>fit());
+/* farba hornej listy: hlavicka uvodu, papier kolesa, obloha kresby, pri bozku cervena tvar, uzemie veduceho timu, inak farba stranky */
+function lista(bg){const e=app.firstElementChild,c=e?.classList,st=document.body.style,t=c?.contains('h0')?CO.nv:c?.contains('sheet')?CO.wh:c?.contains('kiss')?CO.tm:c?.contains('scene')?(!pair()&&$('#viz')?.dataset.m==='prog'?(S.v!=='home'&&S.r>0?CO.cb:CO.tm):st.getPropertyValue('--skyc')):bg;
+ st.setProperty('--top',t);$('meta[name=theme-color]').content=t}
 function draw(){
  clearInterval(tick);clearTimeout(spinT);cancelAnimationFrame(raf);const st=document.body.style,k=S.kind&&!['wheel','home','end','prog','kiss','poster','mkask','mkpass','make','intro'].includes(S.v)?K[S.kind]:null,adult=['agepass','age','limits'].includes(S.v),il=S.v==='intro'?IL[S.kind]:null,bg=S.v==='pass2'?['tm','cb'][S.other]:S.v==='secret'&&S.sec[S.step?S.other:S.me].a!==undefined?'ro':k?k[1]:il?il[1]:adult?'ro':['mkask','mkpass','make'].includes(S.v)?'lf':S.v==='end'&&pair()?'cb':S.v==='wheel'?'cb':S.v==='home'?['yl','nv','ro'][S.hs||0]:'nv',ac=k&&S.v!=='pass2'?k[2][0]:'yl',light=c=>['yl','pk','ro','wh','tm'].includes(c);
  st.setProperty('--bg',CO[bg]);st.setProperty('--fg',light(bg)?CO.nv:CO.wh);st.setProperty('--acc',`var(--b-${ac})`);st.setProperty('--acct',light(ac)?CO.nv:CO.wh);st.setProperty('--card',bg==='wh'?'var(--c-pk)':'var(--c-wh)');st.setProperty('--sec',bg==='wh'?'var(--b-pk)':'var(--b-wh)');st.setProperty('--skyc',S.v==='home'&&S.cfg.lvl?CO.ro:CO.pk);st.setProperty('--hillc',`var(--h-${il?il[1]:'nv'})`);if(il){st.setProperty('--skyc',CO[il[0]]);st.setProperty('--ovc',light(il[0])?CO.nv:CO.wh)}
  if(k){st.setProperty('--ob',`var(--o-${k[2][1]})`);st.setProperty('--obt',light(k[2][1])?CO.nv:CO.wh)}
  $('#sky').innerHTML=S.v==='home'&&S.hs===2?`<svg class="o" viewBox="0 0 300 300" style="width:240px;right:max(-60px,calc(50vw - 330px));top:30px"><path d="${blobP(150,150,140,7,16,.04)}" fill="#ff86ab"/></svg>`:k&&['act','td','duel','show','pass2','echo'].includes(S.v)?`<svg class="o" viewBox="0 0 300 300"><path d="${blobP(150,150,140,7,16,.04)}" fill="${CO[bg==='wh'?'yl':k[2][1]]}"/></svg><svg class="l" viewBox="-60 -70 120 140" style="${["show","echo"].includes(S.v)?"display:none":""}"><path d="${LEAF}" transform="rotate(-16)" fill="${CO[bg==='lf'?'yl':'lf']}"/></svg>`:'';
- shown=Date.now();app.innerHTML=V[S.v]();if(S.v==='wheel')S.note='';
+ shown=Date.now();app.innerHTML=V[S.v]();lista(CO[bg]);if(S.v==='wheel')S.note='';
  if(S.v==='home')viz(0,0,1);else if(S.v==='poster')poster();else if(S.v==='kiss'){viz(frac(S.old),1);S.old=S.r;save();snd('win');party();buzz([30,60,30,60,60])}else if(S.v==='prog'){viz(frac(S.old),frac(S.r));S.old=S.r;save();S.good?snd('win'):snd('low');buzz(S.good?[30,60,30]:40)}else if($('#viz'))viz(frac(S.r),frac(S.r));
  if(S.v==='play'){canvas();clock(S.until,TIMED[S.kind])}if(S.v==='blitz')clock(S.until,60,()=>A.bend());if(S.v==='arena')arena();
  fit();const h=$('#hold');if(h){const on=e=>{if(e.type==='keydown'&&![' ','Enter'].includes(e.key))return;e.preventDefault();h.classList.add('on');$('#ready').disabled=false},off=()=>h.classList.remove('on');h.onpointerdown=h.onkeydown=on;h.onpointerup=h.onpointercancel=h.onpointerleave=h.onkeyup=h.onblur=off;h.oncontextmenu=e=>e.preventDefault()}
@@ -421,7 +442,7 @@ const A={
  hit(){zak();res(1,own(),pair()?'Bližšie':'Vaše územie rastie',`Uhádnuté: ${esc(card().q)}`)},steal(){zak();res(1,-own(),'Ukradnuté',`Uhádnuté: ${esc(card().q)}. Územie rastie súperovi.`)},
  nope(){zak();pair()?res(0,-1,'O kúsok ďalej',`Bolo to: ${esc(card().q)}`):res(0,0,'Bez bodu',`Bolo to: ${esc(card().q)}`)},
  ans(d){if(Date.now()-shown<350)return;S.sec[S.step?S.other:S.me].a=+d.v;go('secret')},guess(d){if(Date.now()-shown<350)return;S.sec[S.step?S.other:S.me].g=+d.v;go(S.step?'both':'pass2')},
- kdone(){[0,1].forEach(w=>echoOf(card().q)&&S.ech.push({w,q:card().q,a:card().x[S.sec[w].a],t:S.turn,r:round()}));const r=[0,1].map(right),n=r[0]+r[1];S.good=n>0;S.turn++;const d=n||-1,s=n===2?'Dokonalá zhoda':n?'Bližšie':'O kúsok ďalej';n===1?award(r[0]?0:1,d,s):move(d,s)},
+ kdone(){[0,1].forEach(w=>echoOf(card().q)&&S.ech.push({w,c:S.card,q:card().q,a:card().x[S.sec[w].a],t:S.turn,r:round()}));const r=[0,1].map(right),n=r[0]+r[1];S.good=n>0;S.turn++;const d=n||-1,s=n===2?'Dokonalá zhoda':n?'Bližšie':'O kúsok ďalej';n===1?award(r[0]?0:1,d,s):move(d,s)},
  td(d){if(!S.seen.includes('td'))S.seen.push('td');S.w=d.w;deal(d.w)?go('td'):res(0,0,'Bez karty')},tdone(){res(1,own(),pick(['Klobúk dole','To chcelo guráž','Toto si zapamätáme']))},minute(d){clock(Date.now()+d.s*1000,+d.s)},
  arena(){go('arena')},
  won(d){const i=+d.i;S.good=true;S.wins.duel=(S.wins.duel||0)+1;S.turn++;if(i<0)return move(pair()?1:0,'Remíza');pair()?award(i,1,'Bližšie'):move(team(i)?1:-1,`Duel vyhráva ${nm(i)}`)},
